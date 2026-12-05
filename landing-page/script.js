@@ -100,24 +100,23 @@ document.addEventListener('DOMContentLoaded', () => {
   
   // 模拟数据源
   const mockJsonData = `{
-  "session_token": "eyJhY2Nlc3NfdG9rZW4iOiJleUpoYkdjaU9pSlNVekkxSWl3aWRIbHdaU0k2SWpJa...",
-  "user_id": "user-8f9x2c4v1b0q7w9e",
-  "user_tier": "chatgpt_plus_tier",
-  "expires_at": "2026-06-25T02:39:11Z",
-  "generated_by": "Codex Auth Helper (v1.0.0)",
-  "status": "active_session_verified"
+  "auth_mode": "chatgpt",
+  "OPENAI_API_KEY": null,
+  "tokens": {
+    "id_token": "eyJhbGciOiJub25lIiwidHlwIjoiSldUIiwiY3BhX3N5bnRoZXRpYyI6dHJ1ZX0...",
+    "access_token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "refresh_token": "",
+    "account_id": "org-demo-account-id"
+  },
+  "last_refresh": "2026-12-06T00:00:00.000Z"
 }`;
 
-  const mockLogData = `[INFO] [10:39:11] 初始化 Codex 登陆助手后台解析进程...
-[SUCCESS] [10:39:11] 宿主 Chromium 连接就绪。
-[INFO] [10:39:12] 正在检索 https://chatgpt.com/ 下的活动 Session cookie...
-[SUCCESS] [10:39:13] 捕获活动会话凭证成功！
-[INFO] [10:39:13] 开始解析会话令牌主体 (JWT 结构)...
-[INFO] [10:39:13] 用户身份标识: user-8f9x2c4v1b0q7w9e
-[INFO] [10:39:13] 会话过期时间: 2026-06-25 10:39:11
-[INFO] [10:39:14] 正在根据 Codex 规范构建 auth.json 数据载荷...
-[SUCCESS] [10:39:14] 成功导出 Codex auth.json 本地配置文件！
-[INFO] [10:39:14] 等待用户本地保存或复制。`;
+  const mockLogData = `[INFO] [10:39:11] 初始化 Codex 认证助手 (v1.3.0) 检测进程...
+[SUCCESS] [10:39:11] 宿主 Chromium 扩展环境就绪。
+[INFO] [10:39:12] 正在检测 https://chatgpt.com/api/auth/session 会话状态...
+[SUCCESS] [10:39:12] 已识别当前登录账号（ChatGPT Plus），免手机验证直出模式就绪。
+[INFO] [10:39:13] 联合解析 accessToken JWT Claims，已补全 account_id 与到期时间...
+[SUCCESS] [10:39:14] 已生成兼容 Codex++ / Codex 的标准 auth.json 配置文件！`;
 
   let currentActiveTab = 'json'; // json | log
   let isExtracting = false;
@@ -251,16 +250,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 下载 auth.json 动作
+  // 下载 auth.json 动作（使用 Blob URL 避免超长 data URI 文件名异常）
   btnDownload.addEventListener('click', () => {
     if (!hasExtracted || isExtracting) return;
-    
-    const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(mockJsonData);
-    const exportFileDefaultName = 'auth.json';
-    
+
+    const blob = new Blob([mockJsonData], { type: 'application/json;charset=utf-8' });
+    const blobUrl = URL.createObjectURL(blob);
     const linkElement = document.createElement('a');
-    linkElement.setAttribute('href', dataUri);
-    linkElement.setAttribute('download', exportFileDefaultName);
+    linkElement.setAttribute('href', blobUrl);
+    linkElement.setAttribute('download', 'auth.json');
+    document.body.appendChild(linkElement);
     linkElement.click();
+    linkElement.remove();
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
   });
 });

@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>隐私政策 - Codex 登陆助手 (Codex Auth Helper)</title>
+  <title>隐私政策 - Codex 认证助手 (Codex Auth Helper)</title>
   <meta name="description"
     content="Codex 登陆助手 (Codex Auth Helper) Chrome 扩展的官方隐私政策声明，详细说明我们 100% 纯本地运行、零数据上传、权限最小化及保护用户数据隐私的承诺。">
   <meta name="keywords" content="Codex Auth Helper, 隐私政策, Privacy Policy, Chrome 扩展, 数据安全">
@@ -234,7 +234,7 @@
             <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
           </svg>
         </div>
-        <span class="logo-text">Codex登陆助手</span>
+        <span class="logo-text">Codex 认证助手</span>
       </div>
 
       <nav class="nav-menu">
@@ -244,7 +244,7 @@
       </nav>
 
       <div class="nav-cta">
-        <a href="https://github.com/zhishile/codex-auth-helper" target="_blank" rel="noopener"
+        <a href="https://github.com/sansenjian/codex-auth-helper-plus" target="_blank" rel="noopener"
           class="btn btn-secondary">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
             stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px; vertical-align: middle;">
@@ -269,8 +269,8 @@
       <div class="privacy-card">
         <!-- 元数据栏 -->
         <div class="meta-info">
-          <div>本政策适用于：<strong>Codex 登陆助手 / Codex Auth Helper (Chrome Extension)</strong></div>
-          <div class="meta-tag">生效日期: 2026年6月1日</div>
+          <div>本政策适用于：<strong>Codex 认证助手 / Codex Auth Helper (Chrome Extension v1.3.0)</strong></div>
+          <div class="meta-tag">更新日期: 2026年12月6日</div>
         </div>
 
         <!-- 导言 -->
@@ -309,8 +309,8 @@
                   <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                 </svg>
               </div>
-              <h4>零数据留存</h4>
-              <p>插件仅在内存中瞬时处理 Session，不进行本地数据库持久化，离开内存或卸载插件即刻完全销毁。</p>
+              <h4>内存级暂存</h4>
+              <p>授权流程状态仅暂存于随浏览器关闭即清空的 <code>chrome.storage.session</code>，不落盘、不云同步，支持一键清除。</p>
             </div>
 
             <div class="promise-card">
@@ -364,25 +364,34 @@
                 <td><code>downloads</code></td>
                 <td>中度权限</td>
                 <td>
-                  允许本插件在本地生成 <code>auth.json</code> 文件，并自动调用浏览器的下载沙盒将其保存到您的本机指定下载目录中。该行为<strong>100%
-                    由用户手动触发</strong>，不涉及任何后台静默或非授权的文件下载。
+                  允许本插件在本地生成 <code>auth.json</code> 文件，并调用浏览器的下载沙盒将其保存到您的本机下载目录。该行为<strong>100% 由用户手动触发</strong>，绝无后台静默下载。
                 </td>
               </tr>
               <tr>
-                <td><code>https://chatgpt.com/</code></td>
+                <td><code>storage</code> &amp; <code>alarms</code></td>
+                <td>低度权限</td>
+                <td>
+                  用于在您前往官网完成设备码授权确认的短暂期间内，通过纯内存的 <code>chrome.storage.session</code> 暂存设备码轮询状态及官方返回结果（浏览器关闭自动清空），不会写入磁盘或同步至云端。
+                </td>
+              </tr>
+              <tr>
+                <td><code>https://chatgpt.com/*</code></td>
                 <td>敏感主机访问</td>
                 <td>
-                  允许本插件跨域向用户已成功登录的 ChatGPT 发起数据请求，以提取在当前浏览器进程中已存的登录
-                  Session。<strong>我们仅访问该特定域名</strong>，不涉及也不干扰任何其他外部网页的数据。
+                  允许本插件读取当前浏览器已登录的 ChatGPT 会话状态（邮箱、头像、套餐与到期时间）。<strong>仅访问官方域名</strong>，不读取其他网站。
+                </td>
+              </tr>
+              <tr>
+                <td><code>https://auth.openai.com/*</code></td>
+                <td>敏感主机访问</td>
+                <td>
+                  用于在您主动发起官方设备码授权（Device Code Flow）时请求一次性设备码并向官方 OAuth 端点兑换正式 Token。绝不经过任何第三方中转服务器。
                 </td>
               </tr>
             </tbody>
           </table>
           <div class="lang-translation">
-            We only request the absolute minimum permissions needed for core features. The `downloads` API is used
-            strictly to save the locally generated 'auth.json' config file, triggered solely by clicking the download
-            button. The host permission on `https://chatgpt.com/` is required solely to fetch the current authenticated
-            session cookie for local backup, without touching any other websites.
+            We only request the minimum permissions required for core features. `downloads` is triggered solely when you click download. `storage` (`chrome.storage.session`, memory-only) and `alarms` keep the official Device Code authorization polling alive while you confirm in another tab. Host permissions on `https://chatgpt.com/*` and `https://auth.openai.com/*` are used strictly to inspect your ChatGPT web session and complete official OpenAI OAuth device authorization without any third-party servers.
           </div>
         </div>
 
@@ -393,15 +402,12 @@
             为了确保极致的数据安全，本插件采用了以下安全防护机制：
           </p>
           <ul class="section-text" style="padding-left: 1.5rem; margin-bottom: 1rem;">
-            <li><strong>纯内存瞬时处理：</strong> 您的 ChatGPT 登录凭据在被捕获后，仅在插件的运行时内存中进行临时解析并立即释放，插件没有使用数据库或本地存储（如 localStorage /
-              Chrome Storage）进行持久化保存。</li>
-            <li><strong>闭环数据下载：</strong> 本插件使用闭环 Data URL 编码技术直接将配置文件输出为下载流，这意味着数据转换全部闭环在浏览器沙盒环境内，不存在任何数据离线窃取通道。</li>
+            <li><strong>内存级会话暂存：</strong> 设备码授权状态与获得的凭据仅保存在 Chrome 提供的纯内存态 <code>chrome.storage.session</code> 中，不写入硬盘或 <code>chrome.storage.sync</code>，浏览器关闭后自动释放，也可随时在弹窗点击“清除暂存凭据”立即销毁。</li>
+            <li><strong>闭环本地导出：</strong> 本插件使用沙盒 Blob URL / Data URL 将配置文件导出到本地或复制至剪贴板，全过程不经过任何第三方服务器。</li>
             <li><strong>完全开源透明：</strong> 本插件的完整源代码在 GitHub 上公开披露。任何人均可对我们的插件逻辑进行独立审查和安全审计。</li>
           </ul>
           <div class="lang-translation">
-            To guarantee security, your credentials exist strictly in-memory during packaging and are immediately
-            released. No local persistent storage (localStorage/chrome.storage) is used. The 'auth.json' is compiled
-            into a Data URL for sandboxed local download, ensuring a closed loop. The source code is open and audited.
+            To guarantee security, authorization state and tokens exist strictly in memory via `chrome.storage.session` (never written to persistent disk or `chrome.storage.sync`) and can be cleared immediately with one click. File exports use local Blob/Data URLs inside the browser sandbox, and the full source code is open for audit.
           </div>
         </div>
 
@@ -436,7 +442,7 @@
           </p>
           <ul class="section-text" style="padding-left: 1.5rem; list-style-type: none;">
 
-            <li>🌐 GitHub 议题中心 / Issue Tracker: <a href="https://github.com/zhishile/codex-auth-helper" target="_blank"
+            <li>🌐 GitHub 议题中心 / Issue Tracker: <a href="https://github.com/sansenjian/codex-auth-helper-plus" target="_blank"
                 rel="noopener" class="highlight-span">访问 GitHub 仓库提交反馈</a></li>
           </ul>
           <div class="lang-translation">
@@ -462,10 +468,10 @@
                 <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
               </svg>
             </div>
-            <span class="logo-text">Codex登陆助手</span>
+            <span class="logo-text">Codex 认证助手</span>
           </div>
           <p>
-            为 ChatGPT 登录设计的无痛 Session 提取与配置工具，本地沙箱运行，守护隐私，助力高能开发。
+            为 Codex CLI 与桌面端打造的本地认证配置工具，仅连接官方域名，守护您的账户与隐私安全。
           </p>
         </div>
         <div class="footer-links">
@@ -478,7 +484,7 @@
           <div class="link-group">
             <h5>相关</h5>
             <a href="privacy.html">隐私政策</a>
-            <a href="https://github.com/zhishile/codex-auth-helper" target="_blank" rel="noopener">GitHub 仓库</a>
+            <a href="https://github.com/sansenjian/codex-auth-helper-plus" target="_blank" rel="noopener">GitHub 仓库</a>
           </div>
         </div>
       </div>

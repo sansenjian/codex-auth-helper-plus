@@ -4,10 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Codex 登陆助手 (Codex Auth Helper) - 一键越过 ChatGPT 登录手机号验证</title>
+  <title>Codex 认证助手 (Codex Auth Helper) - 免手机验证导出 auth.json（适配 Codex++）</title>
   <meta name="description"
-    content="专为 Codex 免重复登录设计！安全地本地提取并解析 ChatGPT 会话 Session，一键生成 auth.json 配置文件。100% 纯本地运行，数据不上云。">
-  <meta name="keywords" content="Codex, ChatGPT, auth.json, Chrome 插件, 手机号验证绕过, Session 提取">
+    content="专为 Codex++、Codex CLI 与桌面端打造！免官网手机验证，直接复用当前浏览器已登录的 ChatGPT 网页会话，纯本地一键生成 auth.json 配置文件。">
+  <meta name="keywords" content="Codex, ChatGPT, auth.json, Chrome 插件, OAuth Device Auth, 本地配置导出">
   <!-- 引入全新物理文件名样式表（强力击穿一切浏览器顽固磁盘缓存） -->
   <link rel="stylesheet" href="style-green.css">
 </head>
@@ -24,7 +24,7 @@
             <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
           </svg>
         </div>
-        <span class="logo-text">Codex登陆助手</span>
+        <span class="logo-text">Codex 认证助手</span>
       </div>
 
       <nav class="nav-menu">
@@ -35,7 +35,7 @@
 
       <div class="nav-cta">
         <a href="privacy.html" class="btn btn-secondary" id="nav-btn-sec">隐私政策</a>
-        <a href="https://github.com/zhishile/codex-auth-helper" target="_blank" rel="noopener" class="btn btn-secondary" id="nav-btn-git">
+        <a href="https://github.com/sansenjian/codex-auth-helper-plus" target="_blank" rel="noopener" class="btn btn-secondary" id="nav-btn-git">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px; vertical-align: middle;">
             <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
           </svg>
@@ -51,11 +51,11 @@
       <div class="hero-content">
         <div class="hero-tag">
           <span class="hero-tag-dot"></span>
-          <span>V1.0.0 正式版发布 —— 专为 Codex 开发打造</span>
+          <span>V1.3.0 正式版发布 —— 免手机验证 · 网页会话直出（适配 Codex++）</span>
         </div>
         <h1>
-          跃过验证，顺畅连接<br>
-          <span class="hero-highlight">Codex 快捷登录</span>
+          免手机验证，本地直出<br>
+          <span class="hero-highlight">Codex / Codex++ 快捷配置</span>
         </h1>
 
       </div>
@@ -112,8 +112,8 @@
                   </svg>
                 </div>
                 <div class="plugin-info">
-                  <h4>Codex 登陆助手</h4>
-                  <span>Codex Auth Helper v1.0.0</span>
+                  <h4>Codex 认证助手</h4>
+                  <span>Codex Auth Helper v1.3.0</span>
                 </div>
               </div>
 
@@ -232,8 +232,8 @@
               <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
             </svg>
           </div>
-          <h3>一键提取与智能解析</h3>
-          <p>当您在浏览器中登录 ChatGPT 后，点击扩展即可自动提取 Session 凭证，并智能解析过期时间、用户认证级别等状态。</p>
+          <h3>免手机网页会话直出</h3>
+          <p>直接复用当前 Chrome 已登录的 ChatGPT 网页态，自动联合解析 <code>accessToken</code> JWT Claims 补全 <code>account_id</code>，免去官方登录页手机号验证门槛。</p>
         </div>
 
         <!-- 卡片 3 -->
@@ -248,8 +248,8 @@
               <polyline points="10 9 9 9 8 9" />
             </svg>
           </div>
-          <h3>完美生成配置文件</h3>
-          <p>自动将提取到的数据整理为 Codex 平台完全兼容的 <code>auth.json</code> 配置，提供一键复制与快速文件下载，即下即用。</p>
+          <h3>专为 Codex++ 快捷写入</h3>
+          <p>支持下载 <code>auth.json</code>、一键复制 JSON 与生成 PowerShell / Shell 一键写入命令，直接落盘 <code>.codex/auth.json</code>；同时可选官方 Device Code 通道。</p>
         </div>
       </div>
     </div>
@@ -260,8 +260,8 @@
     <div class="container">
       <div class="section-header reveal">
         <span class="section-tag">精简工作流</span>
-        <h2>只需三步，秒速唤醒 Codex</h2>
-        <p>极致的自动化配置流程，助您摆脱手机号码登录验证与过期困扰。</p>
+        <h2>只需三步，免手机配置 Codex++ / Codex</h2>
+        <p>直接转换浏览器已登录 ChatGPT 网页会话并支持终端一键写入，同时保留官方设备码作为可选通道。</p>
       </div>
 
       <div class="workflow-steps">
@@ -269,21 +269,21 @@
         <div class="step-card reveal">
           <div class="step-number">01</div>
           <h3>登录 ChatGPT 网页</h3>
-          <p>使用Chrome浏览器正常登录 ChatGPT，保持网页为在线活动状态。</p>
+          <p>使用 Chrome 浏览器登录 ChatGPT（邮箱或 Google 等网页登录态），并确保扩展已加载仓库内的 <code>extension</code> 子目录。</p>
         </div>
 
         <!-- 步骤 2 -->
         <div class="step-card reveal">
           <div class="step-number">02</div>
-          <h3>激活插件 一键导出身份信息</h3>
-          <p>点击浏览器右上角插件图标，智能解析身份信息之后点击“导出身份信息”按钮，将文件 auth.json 保存到本地。</p>
+          <h3>一键导出或复制写入命令</h3>
+          <p>打开插件直接看到已识别账号与 <code>account_id</code>，点击“下载 auth.json”、“复制 JSON”或“复制 Windows 一键写入命令”。</p>
         </div>
 
         <!-- 步骤 3 -->
         <div class="step-card reveal">
           <div class="step-number">03</div>
-          <h3>载入 auth.json 到 Codex 配置目录</h3>
-          <p>将 auth.json 移动到本机 Codex 配置目录中：</p>
+          <h3>启动 Codex++ / Codex 使用</h3>
+          <p>运行命令或将文件放入配置目录后直接启动 Codex++ / Codex：</p>
           <div class="path-details">
             <p><strong>Windows:</strong> <code>%USERPROFILE%\.codex\auth.json</code></p>
             <p><strong>macOS:</strong> <code>~/.codex/auth.json</code></p>
@@ -306,15 +306,14 @@
         <!-- 问题 1 -->
         <details class="faq-item reveal">
           <summary>
-            <span>为什么我用 Codex 登录时会要求输入手机验证码，而这工具能解决？</span>
+            <span>没有手机号能否使用？网页会话导出的 auth.json 有什么限制？</span>
             <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="6 9 12 15 18 9" />
             </svg>
           </summary>
           <div class="faq-content">
-            Codex 经常因为安全校验而触发手机验证机制。使用本插件可以先在 ChatGPT 官网完成常规登录，然后将其 Session 凭证提取为 auth.json。通过直接导入凭证，Codex
-            就能够跳过手机短信校验和各种盾，安全畅快地完成对接。
+            可以。v1.3.0 重新以“ChatGPT 网页会话直出”作为主通道，只要你在浏览器正常登录了 ChatGPT 网页版，就能直接导出供 Codex++ / Codex 使用的 <code>auth.json</code>（无需走官方设备码的手机验证），并会自动解析 <code>accessToken</code> JWT 补全 <code>account_id</code>。需注意网页会话接口本身不返回 OAuth <code>refresh_token</code>（字段为 <code>""</code>），当 <code>access_token</code> 过期时重开插件点击“刷新网页会话”重新导出覆盖即可。
           </div>
         </details>
 
@@ -357,9 +356,9 @@
               <polyline points="6 9 12 15 18 9" />
             </svg>
           </summary>
-          <div class="faq-content">
-            支持所有基于 Chromium 内核的浏览器，例如 Google Chrome, Microsoft Edge, Arc, Brave, Opera
-            等。用户只需开启浏览器的“开发者模式”，选择“加载已解压的扩展程序”并将包含 manifest.json 的根文件夹导入即可。
+            <div class="faq-content">
+            支持所有基于 Chromium 内核的浏览器，例如 Google Chrome, Microsoft Edge, Arc, Brave, Opera 等。
+            在扩展管理页开启“开发者模式”后，点击“加载已解压的扩展程序”并选择仓库中的 <strong><code>extension</code></strong> 子目录（包含 <code>manifest.json</code>）即可。
           </div>
         </details>
       </div>
@@ -396,10 +395,10 @@
                 <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
               </svg>
             </div>
-            <span class="logo-text">Codex手机验证助手</span>
+            <span class="logo-text">Codex 认证助手</span>
           </div>
           <p>
-            为 ChatGPT 登录设计的无痛 Session 提取与配置工具，本地沙箱运行，守护隐私，助力高能开发。
+            为 Codex CLI 与桌面端打造的安全本地配置工具，仅连接官方域名，纯本地沙箱运行，守护您的账户隐私。
           </p>
         </div>
         <div class="footer-links">
@@ -412,13 +411,13 @@
           <div class="link-group">
             <h5>相关</h5>
             <a href="privacy.html">隐私政策</a>
-            <a href="https://github.com/zhishile/codex-auth-helper" target="_blank" rel="noopener">GitHub 仓库</a>
+            <a href="https://github.com/sansenjian/codex-auth-helper-plus" target="_blank" rel="noopener">GitHub 仓库</a>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>2026 &copy; Codex登陆助手</p>
+        <p>2026 &copy; Codex 认证助手</p>
         <div class="footer-badge">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
